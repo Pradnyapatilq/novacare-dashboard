@@ -1,0 +1,30 @@
+// Version: 1.0.0
+type BloodGroup__902000569 =
+  {#ABNeg; #ABPos; #ANeg; #APos; #BNeg; #BPos; #ONeg; #OPos};
+type CaseId__475917969 = Nat;
+type CaseStatus__90695319 = {#accepted; #pending; #rejected};
+type Condition__101275508 = {#critical; #serious; #stabilized};
+type EmergencyCase__45203848 =
+  {
+    bloodGroup : BloodGroup__902000569;
+    condition : Condition__101275508;
+    createdAt : Timestamp__301639476;
+    distanceKm : Float;
+    id : CaseId__475917969;
+    patientName : Text;
+    reason : Text;
+    status : CaseStatus__90695319
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Timestamp__301639476 = Int;
+actor {
+  stable cases :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?EmergencyCase__45203848]];
+      var elementIndex : Nat__490723111
+    };
+  stable state : {var availableBeds : Nat; var nextCaseId : Nat};
+  stable totalBeds : Nat
+};

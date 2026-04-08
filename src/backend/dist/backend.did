@@ -1,0 +1,59 @@
+type Timestamp = int;
+type EmergencyCase = 
+ record {
+   bloodGroup: BloodGroup;
+   condition: Condition;
+   createdAt: Timestamp;
+   distanceKm: float64;
+   id: CaseId;
+   patientName: text;
+   reason: text;
+   status: CaseStatus;
+ };
+type Condition = 
+ variant {
+   critical;
+   serious;
+   stabilized;
+ };
+type CaseStatus = 
+ variant {
+   accepted;
+   pending;
+   rejected;
+ };
+type CaseId = nat;
+type BloodGroup = 
+ variant {
+   ABNeg;
+   ABPos;
+   ANeg;
+   APos;
+   BNeg;
+   BPos;
+   ONeg;
+   OPos;
+ };
+type BedStats = 
+ record {
+   activeEmergencies: nat;
+   available: nat;
+   total: nat;
+ };
+type AddCaseRequest = 
+ record {
+   bloodGroup: BloodGroup;
+   condition: Condition;
+   distanceKm: float64;
+   patientName: text;
+   reason: text;
+ };
+service : {
+  acceptCase: (id: CaseId) -> (bool);
+  addCase: (req: AddCaseRequest) -> (CaseId);
+  addCaseFromQR: (req: AddCaseRequest) -> (CaseId);
+  getActiveCases: () -> (vec EmergencyCase) query;
+  getAllCases: () -> (vec EmergencyCase) query;
+  getBedStats: () -> (BedStats) query;
+  rejectCase: (id: CaseId) -> (bool);
+}

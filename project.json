@@ -1,0 +1,22 @@
+{
+  "overview": "NovaCare is a modern AI-inspired hospital emergency dashboard for monitoring real-time emergency cases, tracking bed availability, and managing patient intake via QR codes with a clean, professional interface.",
+  "features": [
+    "Real-time emergency case monitoring with patient info, blood group, condition, and distance",
+    "Bed availability stat cards showing total, available, and active emergencies",
+    "QR-based patient intake — upload QR codes to extract and add patient data",
+    "Accept/reject case allocation with one-click actions and toast alerts",
+    "5-second auto-refresh for always up-to-date emergency listings",
+    "Light modern AI aesthetic with soft OKLCH colors and subtle gradient background"
+  ],
+  "category": "productivity",
+  "tags": [
+    "hospital",
+    "emergency",
+    "dashboard",
+    "healthcare",
+    "real-time",
+    "qr-code",
+    "bed-management"
+  ],
+  "last_updated": "2026-04-08T17:52:11.935Z"
+}
